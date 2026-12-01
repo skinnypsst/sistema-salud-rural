@@ -279,7 +279,9 @@ public class VentanaSistemaSalud extends JFrame {
             String apellidos = pedirDato("Ingrese los apellidos:");
             if (apellidos == null) return;
 
-            String especialidad = pedirDato("Ingrese la especialidad:");
+            String especialidad = (String) JOptionPane.showInputDialog(this,
+                    "Seleccione la especialidad:", "Especialidad", JOptionPane.PLAIN_MESSAGE,
+                    null, Medico.ESPECIALIDADES.toArray(String[]::new), Medico.ESPECIALIDADES.get(0));
             if (especialidad == null) return;
 
             Medico medico = new Medico(dni, nombres, apellidos, especialidad);

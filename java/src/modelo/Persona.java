@@ -1,8 +1,11 @@
 package modelo;
 
 import excepciones.DniInvalidoException;
+import java.util.regex.Pattern;
 
 public abstract class Persona {
+    private static final Pattern FORMATO_TEXTO = Pattern.compile(
+            "\\p{L}[\\p{L}\\p{M}]*(?:[ '’-]\\p{L}[\\p{L}\\p{M}]*)*");
     private String dni;
     private String nombres;
     private String apellidos;
@@ -33,10 +36,7 @@ public abstract class Persona {
     }
 
     public void setNombres(String nombres) {
-        if (nombres == null || nombres.isBlank()) {
-            throw new IllegalArgumentException("Los nombres no pueden estar vacíos.");
-        }
-        this.nombres = nombres;
+        this.nombres = validarNombres(nombres);
     }
 
     public String getApellidos() {
@@ -44,10 +44,26 @@ public abstract class Persona {
     }
 
     public void setApellidos(String apellidos) {
-        if (apellidos == null || apellidos.isBlank()) {
-            throw new IllegalArgumentException("Los apellidos no pueden estar vacíos.");
+        this.apellidos = validarApellidos(apellidos);
+    }
+
+    public static String validarNombres(String nombres) {
+        String valor = nombres == null ? "" : nombres.strip();
+        String sinTratamiento = valor.replaceFirst("(?i)^Dra?\\. +", "");
+        validarTexto(sinTratamiento, "Los nombres");
+        return valor;
+    }
+
+    public static String validarApellidos(String apellidos) {
+        return validarTexto(apellidos, "Los apellidos");
+    }
+
+    protected static String validarTexto(String texto, String campo) {
+        String valor = texto == null ? "" : texto.strip();
+        if (!FORMATO_TEXTO.matcher(valor).matches()) {
+            throw new IllegalArgumentException(campo + ": ingrese un valor válido y revise la ortografía.");
         }
-        this.apellidos = apellidos;
+        return valor;
     }
 
     public String getNombreCompleto() {

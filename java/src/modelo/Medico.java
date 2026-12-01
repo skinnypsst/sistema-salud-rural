@@ -1,8 +1,13 @@
 package modelo;
 
 import excepciones.DniInvalidoException;
+import java.util.List;
 
 public class Medico extends Persona {
+    public static final List<String> ESPECIALIDADES = List.of(
+            "Medicina General", "Pediatría", "Cardiología", "Ginecología",
+            "Dermatología", "Traumatología");
+
     private String especialidad;
 
     public Medico(String dni, String nombres, String apellidos, String especialidad) throws DniInvalidoException {
@@ -15,10 +20,12 @@ public class Medico extends Persona {
     }
 
     public void setEspecialidad(String especialidad) {
-        if (especialidad == null || especialidad.isBlank()) {
-            throw new IllegalArgumentException("La especialidad del médico es obligatoria.");
-        }
-        this.especialidad = especialidad;
+        String valor = especialidad == null ? "" : especialidad.strip();
+        this.especialidad = ESPECIALIDADES.stream()
+                .filter(opcion -> opcion.equalsIgnoreCase(valor))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Especialidad inválida. Opciones: " + String.join(", ", ESPECIALIDADES) + "."));
     }
 
     @Override

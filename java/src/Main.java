@@ -67,6 +67,7 @@ public class Main {
 
     private static void registrarPaciente() {
         String dni;
+        PadronDemostracion identidad;
         while (true) {
             try {
                 dni = leer("DNI (8 dígitos): ");
@@ -76,6 +77,7 @@ public class Main {
                 if (gestor.buscarPacientePorDni(dni) != null) {
                     throw new IllegalArgumentException("Ya existe un paciente registrado con ese DNI.");
                 }
+                identidad = PadronDemostracion.buscar(dni);
                 break;
             } catch (DniInvalidoException | IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -85,10 +87,7 @@ public class Main {
         String nombres;
         while (true) {
             try {
-                nombres = leer("Nombres: ");
-                if (nombres == null || nombres.isBlank()) {
-                    throw new IllegalArgumentException("Los nombres no pueden estar vacíos.");
-                }
+                nombres = identidad.validarNombres(leer("Nombres: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -98,10 +97,7 @@ public class Main {
         String apellidos;
         while (true) {
             try {
-                apellidos = leer("Apellidos: ");
-                if (apellidos == null || apellidos.isBlank()) {
-                    throw new IllegalArgumentException("Los apellidos no pueden estar vacíos.");
-                }
+                apellidos = identidad.validarApellidos(leer("Apellidos: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -225,6 +221,7 @@ public class Main {
 
     private static void registrarMedico() {
         String dni;
+        PadronDemostracion identidad;
         while (true) {
             try {
                 dni = leer("DNI del médico (8 dígitos): ");
@@ -234,6 +231,7 @@ public class Main {
                 if (gestor.buscarMedicoPorDni(dni) != null) {
                     throw new IllegalArgumentException("Ya existe un médico registrado con ese DNI.");
                 }
+                identidad = PadronDemostracion.buscar(dni);
                 break;
             } catch (DniInvalidoException | IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -243,10 +241,7 @@ public class Main {
         String nombres;
         while (true) {
             try {
-                nombres = leer("Nombres: ");
-                if (nombres == null || nombres.isBlank()) {
-                    throw new IllegalArgumentException("Los nombres no pueden estar vacíos.");
-                }
+                nombres = identidad.validarNombres(leer("Nombres: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -256,10 +251,7 @@ public class Main {
         String apellidos;
         while (true) {
             try {
-                apellidos = leer("Apellidos: ");
-                if (apellidos == null || apellidos.isBlank()) {
-                    throw new IllegalArgumentException("Los apellidos no pueden estar vacíos.");
-                }
+                apellidos = identidad.validarApellidos(leer("Apellidos: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -268,7 +260,7 @@ public class Main {
 
         while (true) {
             try {
-                String especialidad = leer("Especialidad (ej. Cardiología): ");
+                String especialidad = leer("Especialidad (" + String.join(", ", Medico.ESPECIALIDADES) + "): ");
                 Medico m = new Medico(dni, nombres, apellidos, especialidad);
                 gestor.registrarMedico(m);
                 System.out.println("REGISTRO EXITOSO: " + m.getNombreCompleto()

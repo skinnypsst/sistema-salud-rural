@@ -34,6 +34,9 @@ public class GestorCentroSalud {
         if (buscarPacientePorDni(p.getDni()) != null) {
             throw new IllegalArgumentException("Ya existe un paciente registrado con el DNI " + p.getDniEnmascarado() + ".");
         }
+        PadronDemostracion identidad = PadronDemostracion.buscar(p.getDni());
+        identidad.validarNombres(p.getNombres());
+        identidad.validarApellidos(p.getApellidos());
         pacientes.add(p);
     }
 
@@ -49,6 +52,9 @@ public class GestorCentroSalud {
         if (buscarMedicoPorDni(m.getDni()) != null) {
             throw new IllegalArgumentException("Ya existe un médico registrado con el DNI " + m.getDniEnmascarado() + ".");
         }
+        PadronDemostracion identidad = PadronDemostracion.buscar(m.getDni());
+        identidad.validarNombres(m.getNombres());
+        identidad.validarApellidos(m.getApellidos());
         medicos.add(m);
     }
 
