@@ -67,7 +67,6 @@ public class Main {
 
     private static void registrarPaciente() {
         String dni;
-        PadronDemostracion identidad;
         while (true) {
             try {
                 dni = leer("DNI (8 dígitos): ");
@@ -77,7 +76,6 @@ public class Main {
                 if (gestor.buscarPacientePorDni(dni) != null) {
                     throw new IllegalArgumentException("Ya existe un paciente registrado con ese DNI.");
                 }
-                identidad = PadronDemostracion.buscar(dni);
                 break;
             } catch (DniInvalidoException | IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -87,7 +85,7 @@ public class Main {
         String nombres;
         while (true) {
             try {
-                nombres = identidad.validarNombres(leer("Nombres: "));
+                nombres = Persona.validarNombres(leer("Nombres: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -97,7 +95,7 @@ public class Main {
         String apellidos;
         while (true) {
             try {
-                apellidos = identidad.validarApellidos(leer("Apellidos: "));
+                apellidos = Persona.validarApellidos(leer("Apellidos: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -221,7 +219,6 @@ public class Main {
 
     private static void registrarMedico() {
         String dni;
-        PadronDemostracion identidad;
         while (true) {
             try {
                 dni = leer("DNI del médico (8 dígitos): ");
@@ -231,7 +228,6 @@ public class Main {
                 if (gestor.buscarMedicoPorDni(dni) != null) {
                     throw new IllegalArgumentException("Ya existe un médico registrado con ese DNI.");
                 }
-                identidad = PadronDemostracion.buscar(dni);
                 break;
             } catch (DniInvalidoException | IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -241,7 +237,7 @@ public class Main {
         String nombres;
         while (true) {
             try {
-                nombres = identidad.validarNombres(leer("Nombres: "));
+                nombres = Persona.validarNombres(leer("Nombres: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
@@ -251,7 +247,7 @@ public class Main {
         String apellidos;
         while (true) {
             try {
-                apellidos = identidad.validarApellidos(leer("Apellidos: "));
+                apellidos = Persona.validarApellidos(leer("Apellidos: "));
                 break;
             } catch (IllegalArgumentException e) {
                 System.out.println("[ERROR] " + e.getMessage());
