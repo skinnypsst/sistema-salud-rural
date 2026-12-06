@@ -1,5 +1,3 @@
-package Vista;
-
 import excepciones.DniInvalidoException;
 import java.awt.*;
 import javax.swing.*;
